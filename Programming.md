@@ -443,3 +443,120 @@ void main(void) {
 javascript:document.getElementsByTagName('html')[0].mozRequestFullScreen();void(0)
 ```
 
+### Prepare Videos/Images for ML
+`#python` `#ml` `#data-set`
+
+Pretty rough script to prepare footage for machine learning.
+It resizes images and exports every n-th frame from video.
+
+```py
+import os
+from subprocess import call
+import cv2
+
+
+root_folder = "/Volumes/SjoerdMol 1/NERD_FUNK/nerd_funk_1280x768/test/in"
+export_folder_images = "/Volumes/SjoerdMol 1/NERD_FUNK/nerd_funk_1280x768/test/out"
+export_folder_videos = "/Volumes/SjoerdMol 1/NERD_FUNK/nerd_funk_1280x768/test/out"
+
+exported_files = {}
+
+image_extensions = [
+    "png",
+    "jpg",
+    "jpeg"
+]
+
+video_extensions = [
+    "mp4",
+    "avi",
+    "mov"
+]
+
+
+def get_extension(file):
+    if not "." in file:
+        return None
+    
+    last_dot = file.rindex(".")
+    extension = file[last_dot+1:]
+
+    return extension
+
+
+def image_function(path_to_file, export_file):
+
+    print(f"working on {path_to_file}")
+
+    call(["magick", "convert", path_to_file, "-geometry", "768x1280^", "-gravity", "center", "-extent", "768x1280", "-rotate", "-90", "-background", "white", "-flatten", "-strip", "-quality", "90", "-units", "pixelsperinch", "-density", "72x72", "-type", "TrueColor", "-colorspace", "sRGB", "-format", "jpg", export_file])
+
+def video_function(path_to_file, export_file_base):
+
+    print(f"working on {path_to_file}")
+
+    vidcap = cv2.VideoCapture(path_to_file)
+    count =0
+
+    while vidcap.isOpened():
+        ret, frame = vidcap.read()
+
+        if ret:
+            video_frame_file = f"{export_file_base}_{count}.jpg"
+            cv2.imwrite(video_frame_file, frame)
+            count += 150 #at 30 fps
+            vidcap.set(1, count)
+        else:
+            vidcap.release()
+            break
+
+        image_function(video_frame_file, video_frame_file)
+
+def main(image_function, video_function):
+
+    global export_folder_images
+    global export_folder_videos
+    
+    with open("export_log.txt", "r") as log:
+        for line in log.readlines():
+            exported_files[line] = 1
+
+    with open("export_log.txt", "a") as log:
+        
+        for root, dirs, files in os.walk(root_folder):
+
+            for file in files:
+                key = f"{root}/{file}\n"
+
+                if key in exported_files:
+                    continue
+                
+                exported_files[key] = 1
+                
+                extension = get_extension(file)
+
+                if extension is None:
+                    continue
+                
+                if extension.lower() in image_extensions: # image
+                    path_to_file = f"{root}/{file}"
+                    export_name = str(hash(path_to_file))+".jpg"
+                    export_file = f"{export_folder_images}/{export_name}"
+                    image_function(path_to_file, export_file)
+                elif extension.lower() in video_extensions: # video
+                    path_to_file = f"{root}/{file}"
+                    export_base = str(hash(path_to_file))
+                    export_file_base = f"{export_folder_videos}/{export_base}"
+                    video_function(path_to_file, export_file_base)
+
+                log.write(key)
+                log.flush()
+
+        log.close()
+
+
+    print("done")
+
+
+if __name__ == "__main__":
+    main(image_function, video_function)
+```
