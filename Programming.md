@@ -773,3 +773,18 @@ Foo foo = new Foo() {{
   size = 42;
 }};
 ```
+
+### Method Reference
+`#java`
+
+```java
+public static int fib(int n) {
+    return n==0? 0: n==1? 1: fib(n-1)+fib(n-2);
+}
+```
+
+Then, if you need a instance fulfilling a functional interface you can use a method reference:
+
+```java
+Function<Integer, Integer> fib = MyClass::fib;
+```
