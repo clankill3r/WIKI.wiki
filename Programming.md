@@ -560,3 +560,58 @@ def main(image_function, video_function):
 if __name__ == "__main__":
     main(image_function, video_function)
 ```
+
+
+### read_serial_for_string
+`#arduino` `#serial`
+
+Could be improved by:
+
+1. The use of a buffer to avoid creating a new string on every char
+2. Get rid of the global variables
+3. Optionally a terminate character
+
+```c++
+String input_string = "";
+
+boolean string_complete = false;
+
+
+
+void setup() {
+  Serial.begin(9600);  
+}
+
+
+void loop() {
+
+  read_serial_for_string();
+
+  if (string_complete) {
+    // check input_string...
+
+
+  }
+}
+
+
+
+void read_serial_for_string() {
+
+  if (string_complete) {
+    input_string = "";
+    string_complete = false;
+  }
+
+  while (Serial.available()) {
+    char inChar = (char)Serial.read();
+    if (inChar == '\n') {
+      string_complete = true;
+      break;
+    }
+    else {
+      input_string += inChar;
+    }
+  }
+}
+```
