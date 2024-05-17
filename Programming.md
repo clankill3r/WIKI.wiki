@@ -636,3 +636,140 @@ int get_hex(char a, char b) {
   return (_a * 16) + _b;
 }
 ```
+
+### BasilJS
+`#basiljs`
+
+**assign object style:**
+```js
+// 
+try {
+    app.selection[0].appliedObjectStyle = app.documents[0].objectStyles.item("CAPTION");
+} 
+catch(e){
+
+};
+
+// short with a bit more BasilJS:
+b.selection().appliedObjectStyle = app.documents[0].objectStyles.item("CAPTION");
+```
+
+**test for overflow:**
+```js
+b.selection().overflows;
+```
+
+**fit frame to content:**
+```js
+b.selection().fit(FitOptions.frameToContent);
+```
+
+**apply paragraph style:**
+```js
+var story = b.selection().parentStory;
+
+var captionStyle = app.documents[0].paragraphStyles.item("CAPTION");
+
+for (var i = 0; i < story.paragraphs.length; i++) {
+      story.paragraphs[i].appliedParagraphStyle = captionStyle;  
+}
+```
+
+**place an image in a frame:**
+```js
+var frame = b.selection();
+    frame.place(File(Folder.myDocuments+"/catalogtree/local_code/test_01/data/Export02-Processed/1-10064000 [Converted].pdf"), false);
+
+frame.recompose(); // ! use recompose with text else it might go wrong
+frame.fit(FitOptions.CONTENT_TO_FRAME);
+frame.fit(FitOptions.CENTER_CONTENT);
+frame.fit(FitOptions.PROPORTIONALLY);
+frame.fit(FitOptions.FILL_PROPORTIONALLY);
+frame.fit(FitOptions.FRAME_TO_CONTENT);
+frame.fit(FitOptions.APPLY_FRAME_FITTING_OPTIONS);
+```
+
+**set content including the overflow:**
+```js
+textLabel.parentStory.contents = "";
+```
+
+### super fast perceptual color difference for 8-bit sRGB
+`#color` `#language agnostic`
+
+```js
+// http://www.compuphase.com/cmetric.htm
+function squared_color_distance(r1,g1,b1,r2,g2,b2) {
+    var rmean = (r1 + r2) >> 2;
+    var r = r2 - r1, g = g2 - g1, b = b2 - b1;
+    return (((512 + rmean) * r * r) >> 8) + ((g * g) << 2) + (((767 - rmean) * b * b) >> 8);
+}
+```
+
+
+### printing code
+`#python` `#language agnostic`
+
+```py
+import os
+from os import walk
+
+print("---------")
+
+folders = ["/java/projects/chain/src",
+        "/java/projects/metron/src",
+        "/java/projects/p5_terminal_graphics/src",
+        "/java/projects/p5ui/src",
+        "/java/projects/p5ui_atlas_editor/src",
+        "/java/projects/p5ui_inspector/src",
+        "/java/projects/sfjl/src",
+        "/java/projects/sfjl_examples/src",
+        "/java/projects/sfjl_p5/src",
+        "/java/projects/sfjl_ui/src",
+        "/java/projects/sfjl_ui_tests/src",
+    ]
+
+files = []
+
+for f in folders:
+
+    for (dirpath, dirnames, filenames) in walk(f):
+        for file in filenames:
+            if file.endswith(".java"):
+                files.append({"dirpath": dirpath,"file": file})
+            
+
+for file in files:
+    cmd = "enscript -1G --line-numbers -p out/"+file["file"]+".ps --font=Courier7 --highlight=java -c "+file["dirpath"]+"/"+file["file"]
+    os.system(cmd)
+```
+
+### pdf to svg
+`#inkscape` `#svg` `#pdf`
+
+```shell
+#!/bin/bash
+FILES=/Data/CT_pack_circles/cci_tsp_pdf/*
+for f in $FILES
+do
+	echo "Processing $f"
+	inkscape \
+  		--without-gui \
+  		--file=$f \
+  		--export-plain-svg=$f.svg 
+done
+```
+
+
+### double-brace initializer
+`#java`
+
+- Does create an anonymous class!
+
+```java
+Foo foo = new Foo() {{
+  color = red;
+  name = "Fred";
+  size = 42;
+}};
+```
