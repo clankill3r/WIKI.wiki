@@ -3,6 +3,7 @@
  
 
 ### Change Wallpaper on Windows
+`#java`
 
 Requires `jna-XXX.jar` and `jna-platform-XXX.jar` 
 https://github.com/java-native-access/jna?tab=readme-ov-file#jna
@@ -56,10 +57,245 @@ public class WallpaperChanger {
 }
 ```
 
+
+### Clipboard Test
 `#java`
+
+```java
+import java.awt.datatransfer.*;
+import java.awt.Toolkit;
+import java.io.IOException;
+import java.io.ObjectInput;
+import java.io.ObjectOutput;
+import java.io.Reader;
+
+public class ClipBoardTest {
+
+
+    public static void main(String[] args) {
+
+        Clipboard clipboard = Toolkit.getDefaultToolkit().getSystemClipboard();
+
+        Transferable content = clipboard.getContents(null);
+        if (content != null) {
+
+            DataFlavor[] dataFlavors = content.getTransferDataFlavors();
+
+            for (DataFlavor df : dataFlavors) {
+                System.out.println(df.getHumanPresentableName());
+                System.out.println("---");
+            }
+
+
+            System.out.println(content.isDataFlavorSupported(DataFlavor.stringFlavor));
+            System.out.println(content.isDataFlavorSupported(DataFlavor.imageFlavor));
+            System.out.println(content.isDataFlavorSupported(DataFlavor.allHtmlFlavor));
+            System.out.println(content.isDataFlavorSupported(DataFlavor.fragmentHtmlFlavor));
+            System.out.println(content.isDataFlavorSupported(DataFlavor.selectionHtmlFlavor));
+            System.out.println(content.isDataFlavorSupported(DataFlavor.javaFileListFlavor));
+
+
+            DataFlavor myDF = new DataFlavor("application/pdf", "PDF");
+            System.out.println(content.isDataFlavorSupported(myDF));
+
+        }
+
+        try {
+            clipboard.getData(new DataFlavor() {
+
+                @Override
+                public String toString() {
+                    System.out.println("toString");
+                    return super.toString();
+                }
+
+                @Override
+                public Reader getReaderForText(Transferable transferable) throws UnsupportedFlavorException, IOException {
+                    System.out.println("getReaderForText");
+                    return super.getReaderForText(transferable);
+                }
+
+                @Override
+                public String getMimeType() {
+                    System.out.println("getMimeType");
+                    return super.getMimeType();
+                }
+
+                @Override
+                public Class<?> getRepresentationClass() {
+                    System.out.println("getRepresentationClass");
+                    return super.getRepresentationClass();
+                }
+
+                @Override
+                public String getHumanPresentableName() {
+                    //System.out.println("getHumanPresentableName");
+                    //return super.getHumanPresentableName();
+                    return "PDF";
+                }
+
+                @Override
+                public String getPrimaryType() {
+                    System.out.println("getPrimaryType");
+                    return super.getPrimaryType();
+                }
+
+                @Override
+                public String getSubType() {
+                    System.out.println("getSubType");
+                    return super.getSubType();
+                }
+
+                @Override
+                public String getParameter(String paramName) {
+                    System.out.println("getParameter");
+                    return super.getParameter(paramName);
+                }
+
+                @Override
+                public void setHumanPresentableName(String humanPresentableName) {
+                    System.out.println("setHumanPresentableName");
+                    super.setHumanPresentableName(humanPresentableName);
+                }
+
+                @Override
+                public boolean equals(Object o) {
+                    System.out.println("equals");
+                    return super.equals(o);
+                }
+
+                @Override
+                public boolean equals(DataFlavor that) {
+                    System.out.println("equals");
+                    return super.equals(that);
+                }
+
+                @Override
+                public boolean equals(String s) {
+                    System.out.println("equals");
+                    return super.equals(s);
+                }
+
+                @Override
+                public int hashCode() {
+                    System.out.println("hashCode");
+                    return super.hashCode();
+                }
+
+                @Override
+                public boolean match(DataFlavor that) {
+                    System.out.println("match");
+                    return super.match(that);
+                }
+
+                @Override
+                public boolean isMimeTypeEqual(String mimeType) {
+                    System.out.println("isMimeTypeEqual");
+                    return super.isMimeTypeEqual(mimeType);
+                }
+
+                @Override
+                public boolean isMimeTypeSerializedObject() {
+                    System.out.println("isMimeTypeSerializedObject");
+                    return super.isMimeTypeSerializedObject();
+                }
+
+                @Override
+                public boolean isRepresentationClassInputStream() {
+                    System.out.println("isRepresentationClassInputStream");
+                    return super.isRepresentationClassInputStream();
+                }
+
+                @Override
+                public boolean isRepresentationClassReader() {
+                    System.out.println("isRepresentationClassReader");
+                    return super.isRepresentationClassReader();
+                }
+
+                @Override
+                public boolean isRepresentationClassCharBuffer() {
+                    System.out.println("isRepresentationClassCharBuffer");
+                    return super.isRepresentationClassCharBuffer();
+                }
+
+                @Override
+                public boolean isRepresentationClassByteBuffer() {
+                    System.out.println("isRepresentationClassByteBuffer");
+                    return super.isRepresentationClassByteBuffer();
+                }
+
+                @Override
+                public boolean isRepresentationClassSerializable() {
+                    System.out.println("isRepresentationClassSerializable");
+                    return super.isRepresentationClassSerializable();
+                }
+
+                @Override
+                public boolean isRepresentationClassRemote() {
+                    System.out.println("isRepresentationClassRemote");
+                    return super.isRepresentationClassRemote();
+                }
+
+                @Override
+                public boolean isFlavorSerializedObjectType() {
+                    System.out.println("isFlavorSerializedObjectType");
+                    return super.isFlavorSerializedObjectType();
+                }
+
+                @Override
+                public boolean isFlavorRemoteObjectType() {
+                    System.out.println("isFlavorRemoteObjectType");
+                    return super.isFlavorRemoteObjectType();
+                }
+
+                @Override
+                public boolean isFlavorJavaFileListType() {
+                    System.out.println("isFlavorJavaFileListType");
+                    return super.isFlavorJavaFileListType();
+                }
+
+                @Override
+                public boolean isFlavorTextType() {
+                    System.out.println("isFlavorTextType");
+                    return super.isFlavorTextType();
+                }
+
+                @Override
+                public synchronized void writeExternal(ObjectOutput os) throws IOException {
+                    System.out.println("writeExternal");
+                    super.writeExternal(os);
+                }
+
+                @Override
+                public synchronized void readExternal(ObjectInput is) throws IOException, ClassNotFoundException {
+                    System.out.println("readExternal");
+                    super.readExternal(is);
+                }
+
+                @Override
+                public Object clone() throws CloneNotSupportedException {
+                    System.out.println("clone");
+                    return super.clone();
+                }
+            });
+        } catch (UnsupportedFlavorException e) {
+            //e.printStackTrace();
+            System.out.println(e);
+        } catch (IOException e) {
+            //e.printStackTrace();
+            System.out.println(e);
+        }
+
+    }
+
+}
+```
+
+
 
 
 ### Fullscreen Canvas
+`#js` `#glsl` `#canvas`
 
 Note that the following warning is produced:
 
@@ -198,12 +434,12 @@ void main(void) {
 }
 ```
 
-`#js` `#glsl` `#canvas`
-
 ### Fullscreen Bookmark
+`#js`
 
 (cause browsers are broken pieces of shit...)
 
 ```js
 javascript:document.getElementsByTagName('html')[0].mozRequestFullScreen();void(0)
 ```
+
