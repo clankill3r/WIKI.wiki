@@ -61,6 +61,12 @@ public class WallpaperChanger {
 
 ### Fullscreen Canvas
 
+Note that the following warning is produced:
+
+```
+WebGL warning: drawArraysInstanced: Drawing without vertex attrib 0 array enabled forces the browser to do expensive emulation work when running on desktop OpenGL platforms, for example on Mac. It is preferable to always draw with vertex attrib 0 array enabled, by using bindAttribLocation to bind some always-used attribute to location 0.
+```
+
 ![](Programming/fullscreen_canvas.png)
 
 `index.html`
