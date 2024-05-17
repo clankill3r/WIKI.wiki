@@ -615,3 +615,24 @@ void read_serial_for_string() {
   }
 }
 ```
+
+### unhex
+`#arduino`
+
+Only up to two characters cause I didn't need more...
+
+```c++
+int unhex(char a) {
+  if (a >= 48 && a <= 57) return a - 48;
+  if (a >= 65 && a <= 70) return a - 55;
+  if (a >= 97 && a <= 102) return a - 87;
+  return 0;
+}
+
+
+int get_hex(char a, char b) {
+  int _a = unhex(a);
+  int _b = unhex(b);
+  return (_a * 16) + _b;
+}
+```
