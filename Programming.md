@@ -194,3 +194,10 @@ void main(void) {
 
 `#js` `#glsl` `#canvas`
 
+### Fullscreen Bookmark
+
+(cause browsers are broken pieces of shit...)
+
+```js
+javascript:document.getElementsByTagName('html')[0].mozRequestFullScreen();void(0)
+```
