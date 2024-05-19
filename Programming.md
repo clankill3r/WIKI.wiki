@@ -788,3 +788,14 @@ Then, if you need a instance fulfilling a functional interface you can use a met
 ```java
 Function<Integer, Integer> fib = MyClass::fib;
 ```
+
+### mm to pixels
+`#pdf`
+
+```java
+float mm(float value) {
+  float inches = value / 25.4;  // Convert millimeters to inches
+  float pixels = inches * 72;   // Convert inches to pixels (assuming 72 pixels per inch)
+  return pixels;
+}
+```
